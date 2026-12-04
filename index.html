@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUSHAMBA - Your home starts here | Find. Rent. Live. in Namibia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="showPage('home')">
+                <i class="fas fa-home"></i>
+                <span>KUSHAMBA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" onclick="showPage('home')">Home</a>
+                <a href="#" class="nav-link" onclick="showPage('properties')">Properties</a>
+                <a href="#" class="nav-link" onclick="showPage('about')">About</a>
+                <a href="#" class="nav-link" onclick="showPage('contact')">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="showAuthModal('login')">Login</button>
+                <button class="btn-primary" onclick="showAuthModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-pill">
+                        <i class="fas fa-shield-alt"></i> Windhoek's Verified Real Estate Platform
+                    </div>
+                    <h1>Your home starts here.</h1>
+                    <p class="tagline">Find. Rent. Live. in Namibia.</p>
+                    <p class="subtitle">Discover verified rentals and homes for sale across Windhoek with tamper-proof EFT payments.</p>
+
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search suburb, street, or property (e.g., Klein Windhoek, Hakahana)..." id="mainSearch">
+                        </div>
+                        <button class="btn-primary btn-search" onclick="performSearch()">Search</button>
+                    </div>
+
+                    <!-- Property Type Tabs -->
+                    <div class="property-tabs">
+                        <button class="tab-btn active" onclick="filterByType('all', this)">
+                            <i class="fas fa-th"></i> All
+                        </button>
+                        <button class="tab-btn" onclick="filterByType('rent', this)">
+                            <i class="fas fa-home"></i> For Rent
+                        </button>
+                        <button class="tab-btn" onclick="filterByType('sale', this)">
+                            <i class="fas fa-key"></i> For Sale
+                        </button>
+                        <button class="tab-btn" onclick="filterByType('apartment', this)">
+                            <i class="fas fa-building"></i> Flats / Apartments
+                        </button>
+                        <button class="tab-btn" onclick="filterByType('house', this)">
+                            <i class="fas fa-house-user"></i> Houses
+                        </button>
+                        <button class="tab-btn" onclick="filterByType('room', this)">
+                            <i class="fas fa-door-open"></i> Rooms
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h3>Verified Listings</h3>
+                            <p>Every agent, landlord, and listing is admin-vetted before going live</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-university"></i></div>
+                            <h3>Locked EFT Escrow</h3>
+                            <p>Centralized company bank account prevents fake middleman scams</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-fingerprint"></i></div>
+                            <h3>Anti-Fraud POP</h3>
+                            <p>SHA-256 digital fingerprinting flags duplicate or forged receipts</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                            <h3>Viewing Safety</h3>
+                            <p>Share live viewing check-ins with trusted contacts in one tap</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <h3>Namibia Focused</h3>
+                            <p>Built for Windhoek suburbs, NUST/UNAM commutes, and local utilities</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommended Properties -->
+            <section class="recommended">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Recommended for you</h2>
+                        <a href="#" onclick="showPage('properties')" class="see-all">
+                            See all <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div id="recommendedProperties" class="property-grid"></div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Properties Page -->
+        <section id="propertiesPage" class="page">
+            <div class="container">
+                <div class="properties-layout">
+                    <!-- Filter Sidebar -->
+                    <aside class="filter-sidebar">
+                        <div class="filter-header">
+                            <h3><i class="fas fa-sliders-h"></i> Search Properties</h3>
+                        </div>
+
+                        <div class="filter-group">
+                            <label><i class="fas fa-tag"></i> Listing Type</label>
+                            <select id="filterListingType" onchange="applyFilters()">
+                                <option value="">All (Rent & Sale)</option>
+                                <option value="rent">For Rent</option>
+                                <option value="sale">For Sale</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Windhoek Suburb</label>
+                            <select id="filterLocation" onchange="applyFilters()">
+                                <option value="">All Windhoek</option>
+                                <option value="Klein Windhoek">Klein Windhoek</option>
+                                <option value="Ludwigsdorf">Ludwigsdorf</option>
+                                <option value="Pioneerspark">Pioneerspark</option>
+                                <option value="Eros">Eros</option>
+                                <option value="Olympia">Olympia</option>
+                                <option value="Hochland Park">Hochland Park</option>
+                                <option value="Khomasdal">Khomasdal</option>
+                                <option value="Katutura">Katutura</option>
+                                <option value="Hakahana">Hakahana</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label><i class="fas fa-wallet"></i> Budget (N$)</label>
+                            <select id="filterBudget" onchange="applyFilters()">
+                                <option value="">Any Budget</option>
+                                <option value="0-3000">Under N$ 3,000</option>
+                                <option value="3000-5000">N$ 3,000 - N$ 5,000</option>
+                                <option value="5000-10000">N$ 5,000 - N$ 10,000</option>
+                                <option value="10000-100000">N$ 10,000 - N$ 100,000</option>
+                                <option value="100000+">Above N$ 100,000 (Sales)</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label><i class="fas fa-bed"></i> Bedrooms</label>
+                            <select id="filterBedrooms" onchange="applyFilters()">
+                                <option value="">Any</option>
+                                <option value="1">1+ Bedroom</option>
+                                <option value="2">2+ Bedrooms</option>
+                                <option value="3">3+ Bedrooms</option>
+                                <option value="4">4+ Bedrooms</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Amenities</label>
+                            <div class="amenity-checks">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="parking" onchange="applyFilters()">
+                                    <i class="fas fa-car"></i> Parking
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="wifi" onchange="applyFilters()">
+                                    <i class="fas fa-wifi"></i> Wi-Fi
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="pool" onchange="applyFilters()">
+                                    <i class="fas fa-swimming-pool"></i> Pool
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="garden" onchange="applyFilters()">
+                                    <i class="fas fa-tree"></i> Garden
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="security" onchange="applyFilters()">
+                                    <i class="fas fa-shield-alt"></i> Security
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="solar" onchange="applyFilters()">
+                                    <i class="fas fa-solar-panel"></i> Solar Backup
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary btn-block" onclick="applyFilters()">
+                            <i class="fas fa-search"></i> Apply Filters
+                        </button>
+                        <button class="btn-secondary btn-block" onclick="clearFilters()">
+                            Clear Filters
+                        </button>
+                    </aside>
+
+                    <!-- Properties List -->
+                    <div class="properties-content">
+                        <div class="properties-header">
+                            <h2>Verified Properties in Windhoek</h2>
+                            <div class="view-toggle">
+                                <button class="view-btn active" onclick="toggleView('grid', this)">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="view-btn" onclick="toggleView('list', this)">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="propertiesList" class="property-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Property Detail Page -->
+        <section id="propertyDetailPage" class="page">
+            <div class="container">
+                <button class="btn-secondary mt-20" onclick="showPage('properties')">
+                    <i class="fas fa-arrow-left"></i> Back to Properties
+                </button>
+                <div id="propertyDetailContent"></div>
+            </div>
+        </section>
+
+        <!-- Profile/Dashboard Page -->
+        <section id="profilePage" class="page">
+            <div class="container">
+                <div id="dashboardContent"></div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="aboutPage" class="page">
+            <div class="container">
+                <div class="about-content">
+                    <h1>About KUSHAMBA</h1>
+                    <p class="lead">Your trusted platform for finding, renting, and buying properties in Namibia</p>
+
+                    <div class="about-section">
+                        <h2>Our Mission</h2>
+                        <p>KUSHAMBA is a full-stack real estate platform built to simplify property rentals, house sales, viewing bookings, and direct bank-transfer (EFT) payments in Windhoek into a single, secure, and streamlined workflow.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Why KUSHAMBA is Safe for Windhoek</h2>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Strict agent & landlord ID and NEAB credential vetting</li>
+                            <li><i class="fas fa-check-circle"></i> Transparent upfront move-in cost & utility breakdowns</li>
+                            <li><i class="fas fa-check-circle"></i> Centralized, tamper-proof company bank account for EFTs</li>
+                            <li><i class="fas fa-check-circle"></i> SHA-256 cryptographic Proof of Payment duplicate detection</li>
+                            <li><i class="fas fa-check-circle"></i> Viewing safety check-in & privacy-first street pin reveal</li>
+                            <li><i class="fas fa-check-circle"></i> Immutable admin audit trail & universal dispute resolution</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contactPage" class="page">
+            <div class="container">
+                <div class="contact-content">
+                    <h1>Contact & Support</h1>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h3>Office</h3>
+                                    <p>Windhoek, Khomas Region, Namibia</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h3>Phone / WhatsApp</h3>
+                                    <p>+264 81 123 4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h3>Email</h3>
+                                    <p>support@kushamba.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <form onsubmit="submitContactForm(event)">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Your Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Your Email" required>
+                                </div>
+                                <div class="form-group">
+                                    <textarea placeholder="How can we help you?" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary btn-block">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KUSHAMBA</h3>
+                    <p>Your home starts here. Find. Rent. Live. in Namibia.</p>
+                    <div class="app-badges">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" class="badge">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" class="badge">
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="showPage('properties')">Properties</a></li>
+                        <li><a href="#" onclick="showAuthModal('register')">List a Property</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Trust & Safety</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('about')">Anti-Scam Protections</a></li>
+                        <li><a href="#" onclick="openComplaintModal('General', 'Platform', 'system')">Report an Issue</a></li>
+                        <li><a href="#" onclick="showPage('about')">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 KUSHAMBA Namibia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('authModal')">&times;</span>
+            <div id="authModalContent"></div>
+        </div>
+    </div>
+
+    <div id="viewingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('viewingModal')">&times;</span>
+            <div id="viewingModalContent"></div>
+        </div>
+    </div>
+
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('applicationModal')">&times;</span>
+            <div id="applicationModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer"></div>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
