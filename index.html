@@ -1,0 +1,31 @@
+<!-- Fullscreen Property Photo & Video Lightbox Modal -->
+<div id="mediaLightboxModal" class="modal" style="background: rgba(2, 6, 23, 0.94);">
+    <div class="lightbox-wrapper" id="lightboxTouchArea">
+        <button class="lightbox-close" onclick="closeLightbox()" title="Close">&times;</button>
+        <div id="lightboxCounter" class="lightbox-counter"></div>
+        <button class="lightbox-nav prev" onclick="changeLightboxSlide(-1)" title="Previous">&#10094;</button>
+        <div id="lightboxMediaContainer" class="lightbox-stage"></div>
+        <button class="lightbox-nav next" onclick="changeLightboxSlide(1)" title="Next">&#10095;</button>
+        <div id="lightboxThumbnails" class="lightbox-thumbs"></div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav">
+    <button class="mobile-nav-btn active" id="mNavHome" onclick="showPage('home')">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </button>
+    <button class="mobile-nav-btn" id="mNavExplore" onclick="showPage('properties')">
+        <i class="fas fa-search"></i>
+        <span>Explore</span>
+    </button>
+    <button class="mobile-nav-btn" onclick="openSavedSection()">
+        <i class="fas fa-heart"></i>
+        <span>Saved</span>
+    </button>
+    <button class="mobile-nav-btn" id="mNavProfile" onclick="showPage('profile')">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+    </button>
+</nav>
